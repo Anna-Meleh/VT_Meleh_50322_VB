@@ -1,4 +1,4 @@
-﻿// Licensed to the .NET Foundation under one or more agreements.
+// Licensed to the .NET Foundation under one or more agreements.
 // The .NET Foundation licenses this file to you under the MIT license.
 #nullable disable
 
@@ -13,6 +13,7 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authorization;
 using Meleh.UI.Data;
+using Meleh.UI.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -123,10 +124,16 @@ namespace Meleh.UI.Areas.Identity.Pages.Account
                
                 if(Avatar is not null)
                 {
-                    var stream = new MemoryStream();
+                    using var stream = new MemoryStream();
                     await Avatar.CopyToAsync(stream);
 
                     user.Avatar = stream.ToArray();
+                    if (AvatarImage.GetContentType(user.Avatar) == null)
+                    {
+                        ModelState.AddModelError(nameof(Avatar),
+                            "Выберите изображение PNG, JPEG, GIF или WebP.");
+                        return Page();
+                    }
                 }
                             
                                 

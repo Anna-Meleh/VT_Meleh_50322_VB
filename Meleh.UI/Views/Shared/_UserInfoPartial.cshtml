@@ -1,4 +1,4 @@
-﻿@using Microsoft.AspNetCore.Identity
+@using Microsoft.AspNetCore.Identity
 @inject SignInManager<ApplicationUser> SignInManager
 @inject UserManager<ApplicationUser> UserManager
 
@@ -12,7 +12,7 @@
                     type="button" id="dropdownMenuButton"
                     data-bs-toggle="dropdown"
                     aria-expanded="false">
-                @User.Identity.Name
+                @User.Identity?.Name
                 <img src="@Url.Action("GetAvatar", "Image")" width="30"
                      alt="User" class="rounded nav-color" />
             </button>
@@ -21,12 +21,12 @@
                     <span class="dropdown-item-text">
                         <img src="@Url.Action("GetAvatar", "Image")"
                              width="50" alt="User" class="rounded" />
-                        @User.Identity.Name
+                        @User.Identity?.Name
                     </span>
                 </li>
                 <li><hr class="dropdown-divider"></li>
                 <li>
-                    <form id="logoutForm" class="form-inline"
+                    <form id="logoutForm" class="form-inline" method="post"
                           asp-area="Identity" asp-page="/Account/Logout">
                         <button id="logout" type="submit" class="nav-link
     btn btn-link text-dark">

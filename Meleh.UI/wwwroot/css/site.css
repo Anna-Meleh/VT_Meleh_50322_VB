@@ -5,3 +5,9 @@ header, footer {
 .nav-color {
     color: rgba(255, 255, 255, 0.5)
 }
+
+/* Одинаковое соотношение сторон изображений карточек (задание 4.5). */
+.catalog-image {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
