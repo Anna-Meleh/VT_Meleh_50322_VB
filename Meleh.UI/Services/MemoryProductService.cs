@@ -1,5 +1,6 @@
 using Meleh.Domain.Entities;
 using Meleh.Domain.Models;
+using Microsoft.AspNetCore.Mvc;
 
 namespace Meleh.UI.Services
 {
@@ -7,9 +8,13 @@ namespace Meleh.UI.Services
     {
         List<Building> _buildings = new();
         List<Category> _categories;
+        IConfiguration _config;
 
-        public MemoryProductService(ICategoryService categoryService)
+        public MemoryProductService(
+            [FromServices] IConfiguration config,
+            ICategoryService categoryService)
         {
+            _config = config;
             _categories = categoryService.GetCategoryListAsync().Result.Data;
             SetupData();
         }
@@ -91,12 +96,33 @@ namespace Meleh.UI.Services
                 .Where(b => categoryId == null || b.CategoryId.Equals(categoryId))
                 .ToList();
 
-            result.Data = new ListModel<Building> { Items = data };
             if (data.Count == 0)
             {
                 result.Success = false;
                 result.ErrorMessage = "Нет объектов в выбранной категории";
+                return Task.FromResult(result);
             }
+
+            // Размер страницы читаем из appsettings.json.
+            int pageSize = _config.GetSection("ItemsPerPage").Get<int>();
+            if (pageSize <= 0)
+                throw new InvalidOperationException("ItemsPerPage должно быть больше нуля.");
+
+            int totalPages = (int)Math.Ceiling(data.Count / (double)pageSize);
+            if (pageNo < 1 || pageNo > totalPages)
+            {
+                result.Success = false;
+                result.ErrorMessage = "Страница не найдена";
+                return Task.FromResult(result);
+            }
+
+            var listData = new ListModel<Building>
+            {
+                Items = data.Skip((pageNo - 1) * pageSize).Take(pageSize).ToList(),
+                CurrentPage = pageNo,
+                TotalPages = totalPages
+            };
+            result.Data = listData;
             return Task.FromResult(result);
         }
 

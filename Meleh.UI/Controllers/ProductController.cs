@@ -7,7 +7,9 @@ namespace Meleh.UI.Controllers
         ICategoryService categoryService,
         IProductService productService) : Controller
     {
-        public async Task<IActionResult> Index(string? category)
+        [Route("Catalog")]
+        [Route("Catalog/{category}")]
+        public async Task<IActionResult> Index(string? category, int pageNo = 1)
         {
             var categoriesResponse = await categoryService.GetCategoryListAsync();
             if (!categoriesResponse.Success)
@@ -19,11 +21,11 @@ namespace Meleh.UI.Controllers
                 : categoriesResponse.Data.FirstOrDefault(c =>
                     c.NormalizedName == category)?.Name;
 
-            var productResponse = await productService.GetProductListAsync(category);
+            var productResponse = await productService.GetProductListAsync(category, pageNo);
             if (!productResponse.Success)
                 return NotFound(productResponse.ErrorMessage);
 
-            return View(productResponse.Data.Items);
+            return View(productResponse.Data);
         }
     }
 }

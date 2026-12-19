@@ -1,9 +1,9 @@
-@model IEnumerable<Building>
+@model ListModel<Building>
 @{
     ViewData["Title"] = "Дома, бани и беседки";
     var request = ViewContext.HttpContext.Request;
-    var returnUrl = request.Path + request.QueryString.ToUriComponent();
     var categories = ViewData["categories"] as IEnumerable<Category>;
+    string? category = request.RouteValues["category"]?.ToString();
 }
 
 <h2 class="m-3">Дома, бани и беседки</h2>
@@ -18,14 +18,14 @@
                 <ul class="dropdown-menu">
                     <li>
                         <a class="dropdown-item" asp-controller="Product"
-                           asp-action="Index" asp-route-category="@null">Все</a>
+                           asp-action="Index" asp-route-category="@null" asp-route-pageNo="@null">Все</a>
                     </li>
-                    @foreach (var category in categories!)
+                    @foreach (var group in categories!)
                     {
                         <li>
                             <a class="dropdown-item" asp-controller="Product"
-                               asp-action="Index" asp-route-category="@category.NormalizedName">
-                                @category.Name
+                               asp-action="Index" asp-route-category="@group.NormalizedName" asp-route-pageNo="@null">
+                                @group.Name
                             </a>
                         </li>
                     }
@@ -35,28 +35,18 @@
     </div>
 </div>
 
-<div class="card-group">
-    @foreach (var item in Model)
-    {
-        <div class="col-4 p-4">
-            <div class="card border-dark m-2 h-100">
-                <img class="card-img-top catalog-image" src="@item.Image" alt="@item.Name" />
-                <div class="card-body">
-                    <h5 class="card-title">@item.Name</h5>
-                    <p class="card-text">@item.Description</p>
-                    <h5>
-                        <span class="badge bg-secondary">
-                            @item.Price.ToString("N2", System.Globalization.CultureInfo.GetCultureInfo("ru-BY")) BYN
-                        </span>
-                    </h5>
-                </div>
-                <div class="card-footer text-center">
-                    <a class="btn btn-outline-primary" asp-action="Add" asp-controller="Cart"
-                       asp-route-id="@item.Id" asp-route-returnurl="@returnUrl">
-                        Добавить в корзину <i class="fa-solid fa-cart-shopping"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
-    }
-</div>
+@if (Model != null)
+{
+    <div class="card-group">
+        @foreach (var item in Model.Items)
+        {
+            <partial name="_ProductItemPartial" model="@item" />
+        }
+    </div>
+
+    <pager current-page="@Model.CurrentPage"
+           total-pages="@Model.TotalPages"
+           category="@category"></pager>
+}
+
+<h2 class="text-warning">@ViewData["Error"]</h2>
