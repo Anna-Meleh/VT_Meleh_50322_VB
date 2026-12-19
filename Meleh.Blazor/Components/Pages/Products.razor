@@ -1,0 +1,42 @@
+@page "/products"
+@rendermode InteractiveServer
+@implements IDisposable
+@inject IProductService<Building> ProductService
+
+<PageTitle>Постройки</PageTitle>
+<h1>Постройки</h1>
+
+@if (ProductService.ErrorMessage is { } message)
+{
+    <div class="alert alert-warning" role="alert">@message</div>
+    <button class="btn btn-outline-primary mb-3" @onclick="Reload">Повторить</button>
+}
+
+<CascadingValue Value="ProductService" IsFixed="true">
+    <BuildingsList BuildingSelected="ShowDetails" />
+    <Pager />
+</CascadingValue>
+<BuildingDetails Building="SelectedBuilding" />
+
+@code {
+    private Building? SelectedBuilding { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        ProductService.ListChanged += OnListChanged;
+        await ProductService.GetProducts();
+    }
+
+    private void ShowDetails(int id) =>
+        SelectedBuilding = ProductService.Products.FirstOrDefault(d => d.Id == id);
+
+    private Task Reload() => ProductService.GetProducts();
+
+    private void OnListChanged()
+    {
+        SelectedBuilding = null;
+        _ = InvokeAsync(StateHasChanged);
+    }
+
+    public void Dispose() => ProductService.ListChanged -= OnListChanged;
+}

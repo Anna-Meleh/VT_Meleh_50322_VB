@@ -1,0 +1,30 @@
+@implements IDisposable
+
+@if (ProductService.Products.Any())
+{
+    <table class="table table-striped">
+        <thead><tr><th>Название постройки</th><th></th></tr></thead>
+        <tbody>
+            @foreach (var building in ProductService.Products)
+            {
+                <tr @key="building.Id">
+                    <td>@building.Name</td>
+                    <td><button class="btn btn-outline-dark"
+                        @onclick="() => BuildingSelected.InvokeAsync(building.Id)">Подробно</button></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else if (ProductService.ErrorMessage is null)
+{
+    <p>Постройки не найдены.</p>
+}
+
+@code {
+    [CascadingParameter] public IProductService<Building> ProductService { get; set; } = default!;
+    [Parameter] public EventCallback<int> BuildingSelected { get; set; }
+    protected override void OnInitialized() => ProductService.ListChanged += OnListChanged;
+    private void OnListChanged() => _ = InvokeAsync(StateHasChanged);
+    public void Dispose() => ProductService.ListChanged -= OnListChanged;
+}

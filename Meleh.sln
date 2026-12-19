@@ -11,6 +11,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Meleh.API", "Meleh.API\Mele
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Meleh.Tests", "Meleh.Tests\Meleh.Tests.csproj", "{C2C3E009-5513-4738-9D38-A0B8568B427E}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Meleh.Blazor", "Meleh.Blazor\Meleh.Blazor.csproj", "{D70B53CD-DCBD-426D-B89F-ABFC19434267}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -33,6 +35,10 @@ Global
 		{C2C3E009-5513-4738-9D38-A0B8568B427E}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{C2C3E009-5513-4738-9D38-A0B8568B427E}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{C2C3E009-5513-4738-9D38-A0B8568B427E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D70B53CD-DCBD-426D-B89F-ABFC19434267}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D70B53CD-DCBD-426D-B89F-ABFC19434267}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D70B53CD-DCBD-426D-B89F-ABFC19434267}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D70B53CD-DCBD-426D-B89F-ABFC19434267}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

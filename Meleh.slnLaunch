@@ -11,5 +11,18 @@
         "Action": "Start"
       }
     ]
+  },
+  {
+    "Name": "Meleh.Blazor + Meleh.API",
+    "Projects": [
+      {
+        "Path": "Meleh.API\\Meleh.API.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Meleh.Blazor\\Meleh.Blazor.csproj",
+        "Action": "Start"
+      }
+    ]
   }
 ]

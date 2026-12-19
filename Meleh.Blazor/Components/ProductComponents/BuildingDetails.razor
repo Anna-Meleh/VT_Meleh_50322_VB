@@ -1,0 +1,20 @@
+@if (Building is not null)
+{
+    <div class="card mt-4" style="width: 18rem;" id="building-details">
+        @if (!string.IsNullOrWhiteSpace(Building.Image))
+        {
+            <img src="@Building.Image" class="card-img-top" alt="@Building.Name"
+                 style="height: 12rem; object-fit: contain;" />
+        }
+        <div class="card-body">
+            <h2 class="card-title h5">@Building.Name</h2>
+            <p class="card-text">@Building.Description</p>
+            <p>Группа: @Building.Category?.Name</p>
+            <p class="mb-0"><span class="badge bg-info text-dark">Цена: @Building.Price.ToString("N2", System.Globalization.CultureInfo.GetCultureInfo("ru-BY")) BYN</span></p>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public Building? Building { get; set; }
+}

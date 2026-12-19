@@ -1,0 +1,35 @@
+@implements IDisposable
+
+<div class="btn-group" role="group" aria-label="Страницы списка">
+    <button type="button" class="btn btn-outline-primary" aria-label="Предыдущая страница"
+            disabled="@(Loading || ProductService.CurrentPage <= 1)"
+            @onclick="() => OnPageSelected(ProductService.CurrentPage - 1)">«</button>
+    @for (int i = 1; i <= ProductService.TotalPages; i++)
+    {
+        var page = i;
+        <button type="button" class="btn btn-outline-primary @(page == ProductService.CurrentPage ? "active" : "")"
+                aria-current="@(page == ProductService.CurrentPage ? "page" : null)"
+                disabled="@Loading" @onclick="() => OnPageSelected(page)">@(page)</button>
+    }
+    <button type="button" class="btn btn-outline-primary" aria-label="Следующая страница"
+            disabled="@(Loading || ProductService.CurrentPage >= ProductService.TotalPages)"
+            @onclick="() => OnPageSelected(ProductService.CurrentPage + 1)">»</button>
+</div>
+
+@code {
+    [CascadingParameter] public IProductService<Building> ProductService { get; set; } = default!;
+    private bool Loading { get; set; }
+
+    protected override void OnInitialized() => ProductService.ListChanged += OnListChanged;
+    private void OnListChanged() => _ = InvokeAsync(StateHasChanged);
+
+    private async Task OnPageSelected(int pageNo)
+    {
+        if (Loading || pageNo < 1 || pageNo > ProductService.TotalPages) return;
+        Loading = true;
+        try { await ProductService.GetProducts(pageNo); }
+        finally { Loading = false; }
+    }
+
+    public void Dispose() => ProductService.ListChanged -= OnListChanged;
+}
