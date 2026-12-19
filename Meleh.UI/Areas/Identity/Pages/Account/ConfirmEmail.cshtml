@@ -1,0 +1,8 @@
+@page
+@model ConfirmEmailModel
+@{
+    ViewData["Title"] = "Подтверждение почты";
+}
+<h1>@ViewData["Title"]</h1>
+<p role="status">@Model.StatusMessage</p>
+<a id="confirmation-login" class="btn btn-primary" asp-page="./Login">Перейти ко входу</a>

@@ -22,11 +22,18 @@ namespace Meleh.UI.Areas.Identity.Pages.Account
     {
         private readonly SignInManager<ApplicationUser> _signInManager;
         private readonly ILogger<LoginModel> _logger;
+        private readonly IEmailSender _emailSender;
+        private readonly IWebHostEnvironment _environment;
 
-        public LoginModel(SignInManager<ApplicationUser> signInManager, ILogger<LoginModel> logger)
+        public bool ShowConfirmationLink { get; private set; }
+
+        public LoginModel(SignInManager<ApplicationUser> signInManager, ILogger<LoginModel> logger,
+            IEmailSender emailSender, IWebHostEnvironment environment)
         {
             _signInManager = signInManager;
             _logger = logger;
+            _emailSender = emailSender;
+            _environment = environment;
         }
 
         /// <summary>
@@ -105,6 +112,7 @@ namespace Meleh.UI.Areas.Identity.Pages.Account
         public async Task<IActionResult> OnPostAsync(string returnUrl = null)
         {
             returnUrl ??= Url.Content("~/");
+            ReturnUrl = returnUrl;
 
             ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
 
@@ -117,6 +125,14 @@ namespace Meleh.UI.Areas.Identity.Pages.Account
                 {
                     _logger.LogInformation("User logged in.");
                     return LocalRedirect(returnUrl);
+                }
+                if (result.IsNotAllowed)
+                {
+                    ModelState.AddModelError(string.Empty,
+                        "Вход не разрешён. Подтвердите электронную почту и повторите вход.");
+                    ShowConfirmationLink = _environment.IsDevelopment()
+                        && _emailSender is NoOpEmailSender;
+                    return Page();
                 }
                 if (result.RequiresTwoFactor)
                 {

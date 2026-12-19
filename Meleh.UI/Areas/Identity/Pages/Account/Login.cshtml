@@ -1,4 +1,4 @@
-﻿@page
+@page
 @model LoginModel
 
 @{
@@ -13,6 +13,14 @@
                 <h2>Use a local account to log in.</h2>
                 <hr />
                 <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+                @if (Model.ShowConfirmationLink)
+                {
+                    <p class="mt-2">
+                        <a id="confirm-account" asp-page="./RegisterConfirmation"
+                           asp-route-email="@Model.Input.Email"
+                           asp-route-returnUrl="@Model.ReturnUrl">Перейти к подтверждению почты</a>
+                    </p>
+                }
                 <div class="form-floating mb-3">
                     <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
                     <label asp-for="Input.Email" class="form-label">Email</label>

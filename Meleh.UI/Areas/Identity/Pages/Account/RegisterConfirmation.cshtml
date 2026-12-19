@@ -1,0 +1,16 @@
+@page
+@model RegisterConfirmationModel
+@{
+    ViewData["Title"] = "Подтверждение почты";
+}
+<h1>@ViewData["Title"]</h1>
+@if (Model.DisplayConfirmAccountLink)
+{
+    <p>Для входа в аккаунт @Model.Email сначала подтвердите электронную почту.</p>
+    <p>В учебной версии письма не отправляются. Нажмите кнопку ниже, затем войдите со своим паролем.</p>
+    <a id="confirm-link" class="btn btn-primary" href="@Model.EmailConfirmationUrl">Подтвердить почту</a>
+}
+else
+{
+    <p>Проверьте почту и перейдите по ссылке подтверждения в письме.</p>
+}
