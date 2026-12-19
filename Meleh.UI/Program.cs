@@ -1,4 +1,6 @@
-﻿using Meleh.UI.Data;
+﻿using Meleh.UI.Middleware;
+using Serilog;
+using Meleh.UI.Data;
 using Meleh.UI.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
@@ -35,6 +37,21 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddRazorPages(options =>
     options.Conventions.AuthorizeAreaFolder("Admin", "/", "admin"));
 builder.Services.AddHttpContextAccessor();
+builder.Services.AddDistributedMemoryCache();
+builder.Services.AddSession(options =>
+{
+    options.IdleTimeout = TimeSpan.FromMinutes(30);
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+});
+
+Log.Logger = new LoggerConfiguration()
+    .WriteTo.Console()
+    .WriteTo.File(builder.Configuration["FileLogging:Path"]
+        ?? Path.Combine(builder.Environment.ContentRootPath, "logs", "log.txt"),
+        rollingInterval: RollingInterval.Day)
+    .CreateLogger();
+builder.Services.AddSingleton<Serilog.ILogger>(Log.Logger);
 var apiBaseUrl = builder.Configuration["ApiBaseUrl"] ?? "https://localhost:7002/";
 builder.Services.AddHttpClient<IProductService, ApiProductService>(options =>
 {
@@ -46,6 +63,9 @@ builder.Services.AddHttpClient<ICategoryService, ApiCategoryService>(options =>
 });
 
 var app = builder.Build();
+app.Lifetime.ApplicationStopped.Register(Log.CloseAndFlush);
+// Внешний middleware видит редиректы HTTPS/авторизации, ошибки и ответы статических файлов.
+app.UseFileLogger();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
@@ -61,6 +81,7 @@ else
 
 app.UseHttpsRedirection();
 app.UseRouting();
+app.UseSession();
 
 app.UseAuthentication();
 app.UseAuthorization();

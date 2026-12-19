@@ -366,3 +366,7 @@ FodyWeavers.xsd
 Meleh.API/BuildingDb.db
 Meleh.API/BuildingDb.db-shm
 Meleh.API/BuildingDb.db-wal
+
+# Локальные журналы и результаты тестирования.
+Meleh.UI/logs/
+**/TestResults/

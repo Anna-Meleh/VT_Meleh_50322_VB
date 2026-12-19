@@ -1,3 +1,5 @@
-﻿<a asp-controller="cart" asp-action="index" class="navbar-text ms-auto">
-    00,0 руб <i class="fa-solid fa-cart-shopping"></i> (0)
+@model Cart
+<a id="cart-summary" asp-area="" asp-controller="Cart" asp-action="Index" class="navbar-text ms-auto" aria-label="Корзина">
+    @Model.TotalPrice.ToString("N2", System.Globalization.CultureInfo.GetCultureInfo("ru-BY")) BYN
+    <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i> (@Model.Count)
 </a>

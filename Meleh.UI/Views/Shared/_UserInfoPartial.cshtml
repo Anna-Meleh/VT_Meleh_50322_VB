@@ -3,9 +3,9 @@
 @inject UserManager<ApplicationUser> UserManager
 
 <ul class="navbar-nav ms-auto">
+    @await Component.InvokeAsync("Cart")
     @if (SignInManager.IsSignedIn(User))
     {
-        @await Component.InvokeAsync("Cart")
 
         <div class="dropdown ms-4 nav-color">
             <button class="btn btn-secondary dropdown-toggle"
