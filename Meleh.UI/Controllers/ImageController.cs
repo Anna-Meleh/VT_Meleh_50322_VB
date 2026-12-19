@@ -18,7 +18,7 @@ namespace Meleh.UI.Controllers
                     return File(avatar, contentType);
             }
 
-            return File("~/images/без_фото.jpg", "image/jpeg");
+            return File("~/images/no_photo.jpg", "image/jpeg");
         }
     }
 }
