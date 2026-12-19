@@ -1,4 +1,5 @@
-using Meleh.API.Data;
+﻿using Meleh.API.Data;
+using Meleh.API.Services;
 using Meleh.Domain.Entities;
 using Meleh.Domain.Models;
 using Microsoft.AspNetCore.Mvc;
@@ -8,7 +9,7 @@ namespace Meleh.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class BuildingsController(AppDbContext context) : ControllerBase
+    public class BuildingsController(AppDbContext context, ImageStorage imageStorage) : ControllerBase
     {
         // GET: api/buildings?category=houses&pageNo=1&pageSize=3
         [HttpGet]
@@ -94,14 +95,40 @@ namespace Meleh.API.Controllers
             return NoContent();
         }
 
+        // POST api/buildings/5 — multipart form-data с полем image.
+        [HttpPost("{id:int}")]
+        [RequestSizeLimit(6 * 1024 * 1024)]
+        public async Task<ActionResult<Building>> SaveImage(int id, IFormFile image)
+        {
+            var building = await context.Buildings.FindAsync(id);
+            if (building == null) return NotFound();
+            var name = await imageStorage.SaveAsync(image);
+            if (name == null) return BadRequest("Выберите PNG, JPEG, GIF или WebP размером до 5 МБ.");
+            var oldImage = building.Image;
+            var url = $"{Request.Scheme}://{Request.Host}{Request.PathBase}/Images/{name}";
+            building.Image = url;
+            try { await context.SaveChangesAsync(); }
+            catch
+            {
+                imageStorage.Delete(url, Request.Host);
+                throw;
+            }
+            if (oldImage != null && !await context.Buildings.AnyAsync(b => b.Image == oldImage))
+                imageStorage.Delete(oldImage, Request.Host);
+            return Ok(building);
+        }
+
         [HttpDelete("{id:int}")]
         public async Task<IActionResult> DeleteBuilding(int id)
         {
             var building = await context.Buildings.FindAsync(id);
             if (building == null)
                 return NotFound();
+            var oldImage = building.Image;
             context.Buildings.Remove(building);
             await context.SaveChangesAsync();
+            if (oldImage != null && !await context.Buildings.AnyAsync(b => b.Image == oldImage))
+                imageStorage.Delete(oldImage, Request.Host);
             return NoContent();
         }
     }

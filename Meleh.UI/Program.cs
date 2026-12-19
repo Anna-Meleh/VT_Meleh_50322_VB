@@ -1,4 +1,4 @@
-using Meleh.UI.Data;
+﻿using Meleh.UI.Data;
 using Meleh.UI.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
@@ -32,6 +32,8 @@ builder.Services.AddAuthorization(opt =>
 builder.Services.AddTransient<IEmailSender, NoOpEmailSender>();
 
 builder.Services.AddControllersWithViews();
+builder.Services.AddRazorPages(options =>
+    options.Conventions.AuthorizeAreaFolder("Admin", "/", "admin"));
 builder.Services.AddHttpContextAccessor();
 var apiBaseUrl = builder.Configuration["ApiBaseUrl"] ?? "https://localhost:7002/";
 builder.Services.AddHttpClient<IProductService, ApiProductService>(options =>

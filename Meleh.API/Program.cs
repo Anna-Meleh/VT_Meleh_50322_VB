@@ -1,4 +1,4 @@
-using Meleh.API.Data;
+﻿using Meleh.API.Data;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -7,6 +7,7 @@ var connectionString = builder.Configuration.GetConnectionString("Default")
 
 builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlite(connectionString));
 builder.Services.AddControllers();
+builder.Services.AddScoped<Meleh.API.Services.ImageStorage>();
 builder.Services.AddAuthorization();
 
 var app = builder.Build();

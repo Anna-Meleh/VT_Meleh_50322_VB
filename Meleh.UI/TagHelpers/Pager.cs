@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Mvc.Rendering;
+﻿using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Razor.TagHelpers;
 
 namespace Meleh.UI.TagHelpers
@@ -60,7 +60,7 @@ namespace Meleh.UI.TagHelpers
 
             var url = Admin
                 ? linkGenerator.GetPathByPage(httpContextAccessor.HttpContext!,
-                    page: "./Index", values: routeData)
+                    page: "/Index", values: new { area = "Admin", pageNo })
                 : linkGenerator.GetPathByAction(Action, Controller, routeData);
 
             a.Attributes.Add("href", url ?? string.Empty);

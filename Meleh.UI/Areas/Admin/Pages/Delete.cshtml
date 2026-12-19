@@ -1,0 +1,10 @@
+@page
+@model Meleh.UI.Areas.Admin.Pages.DeleteModel
+@{ ViewData["Title"] = "Удаление постройки"; }
+<h1>@ViewData["Title"]</h1>
+<div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+<h2>@Model.Building.Name</h2>
+@if (!string.IsNullOrEmpty(Model.Building.Image)) { <img src="@Model.Building.Image" alt="@Model.Building.Name" width="320" class="mb-3 img-fluid" /> }
+<dl class="row"><dt class="col-sm-2">Описание</dt><dd class="col-sm-10">@Model.Building.Description</dd><dt class="col-sm-2">Цена, BYN</dt><dd class="col-sm-10">@Model.Building.Price.ToString("N2")</dd><dt class="col-sm-2">Группа</dt><dd class="col-sm-10">@Model.Building.Category?.Name</dd></dl>
+<p class="text-danger">Вы уверены, что хотите удалить эту постройку? Изображение также будет удалено, если оно больше не используется.</p>
+<form method="post"><button type="submit" class="btn btn-danger">Удалить</button> <a asp-page="./Index" class="btn btn-outline-secondary">Отмена</a></form>

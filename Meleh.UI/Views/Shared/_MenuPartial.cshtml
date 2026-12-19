@@ -1,4 +1,4 @@
-﻿@{
+@{
  var controller = ViewContext.RouteData.Values["controller"]?
 .ToString()?
 .ToLower()?? String.Empty;
@@ -17,9 +17,9 @@ var area = ViewContext.RouteData.Values["area"]?
 <a class="navbar-brand" href="#">WebLabsV03</a>
 <div class="navbar-nav">
     <a class="nav-item nav-link  @(controller == "home" ? "active" : "")"
-       asp-controller="home" asp-action="index">Лб 1</a>
+       asp-area="" asp-controller="home" asp-action="index">Лб 1</a>
     <a class="nav-item nav-link  @(controller == "product" ? "active" : "")"
-       asp-controller="product" asp-action="index">Каталог</a>
+       asp-area="" asp-controller="product" asp-action="index">Каталог</a>
     <a class="nav-item nav-link @(area == "admin" ? "active" : "")"
-       asp-area="Admin" asp-page="/index">Администрирование</a>
+       asp-area="Admin" asp-page="/Index">Администрирование</a>
 </div>

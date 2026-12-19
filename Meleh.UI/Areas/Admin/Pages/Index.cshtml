@@ -1,0 +1,29 @@
+@page
+@model Meleh.UI.Areas.Admin.Pages.IndexModel
+@{ ViewData["Title"] = "Администрирование построек"; }
+<h1>@ViewData["Title"]</h1>
+<p><a asp-page="./Create" class="btn btn-primary"><i class="fa-solid fa-plus" aria-hidden="true"></i> Создать постройку</a></p>
+@if (Model.ErrorMessage != null)
+{ <div class="alert alert-info" role="alert">@Model.ErrorMessage</div> }
+<div class="table-responsive">
+<table class="table align-middle">
+    <thead><tr><th>Название</th><th>Описание</th><th>Цена, BYN</th><th>Изображение</th><th>Группа</th><th>Действия</th></tr></thead>
+    <tbody>
+    @foreach (var item in Model.Building)
+    {
+        <tr>
+            <td>@item.Name</td><td>@item.Description</td>
+            <td class="text-nowrap">@item.Price.ToString("N2")</td>
+            <td>@if (!string.IsNullOrEmpty(item.Image)) { <img src="@item.Image" alt="@item.Name" width="120" height="90" style="object-fit:cover" /> }</td>
+            <td>@item.Category?.Name</td>
+            <td class="text-nowrap">
+                <a asp-page="./Edit" asp-route-id="@item.Id" class="btn btn-success btn-sm" title="Редактировать"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Изменить</a>
+                <a asp-page="./Details" asp-route-id="@item.Id" class="btn btn-info btn-sm" title="Подробнее"><i class="fa-solid fa-info" aria-hidden="true"></i> Подробнее</a>
+                <a asp-page="./Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm" title="Удалить"><i class="fa-regular fa-trash-can" aria-hidden="true"></i> Удалить</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+</div>
+@if (Model.Building.Count > 0) { <pager admin="true" current-page="@Model.CurrentPage" total-pages="@Model.TotalPages"></pager> }
