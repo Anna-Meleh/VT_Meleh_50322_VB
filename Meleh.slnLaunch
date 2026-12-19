@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "Meleh.UI + Meleh.API",
+    "Projects": [
+      {
+        "Path": "Meleh.API\\Meleh.API.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Meleh.UI\\Meleh.UI.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

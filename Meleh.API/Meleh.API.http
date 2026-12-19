@@ -1,0 +1,16 @@
+@api = https://localhost:7002
+
+### Категории
+GET {{api}}/api/categories
+
+### Первая страница каталога (по умолчанию 3 объекта)
+GET {{api}}/api/buildings
+
+### Вторая страница
+GET {{api}}/api/buildings?pageNo=2&pageSize=3
+
+### Фильтр по группе
+GET {{api}}/api/buildings?category=houses&pageNo=1&pageSize=3
+
+### Один объект
+GET {{api}}/api/buildings/1

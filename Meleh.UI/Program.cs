@@ -33,8 +33,15 @@ builder.Services.AddTransient<IEmailSender, NoOpEmailSender>();
 
 builder.Services.AddControllersWithViews();
 builder.Services.AddHttpContextAccessor();
-builder.Services.AddScoped<ICategoryService, MemoryCategoryService>();
-builder.Services.AddScoped<IProductService, MemoryProductService>();
+var apiBaseUrl = builder.Configuration["ApiBaseUrl"] ?? "https://localhost:7002/";
+builder.Services.AddHttpClient<IProductService, ApiProductService>(options =>
+{
+    options.BaseAddress = new Uri(new Uri(apiBaseUrl), "api/buildings/");
+});
+builder.Services.AddHttpClient<ICategoryService, ApiCategoryService>(options =>
+{
+    options.BaseAddress = new Uri(new Uri(apiBaseUrl), "api/categories/");
+});
 
 var app = builder.Build();
 

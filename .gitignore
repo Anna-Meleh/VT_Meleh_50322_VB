@@ -361,3 +361,8 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# База каталога создаётся миграцией и заполняется DbInitializer.
+Meleh.API/BuildingDb.db
+Meleh.API/BuildingDb.db-shm
+Meleh.API/BuildingDb.db-wal

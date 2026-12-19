@@ -1,5 +1,3 @@
-using System.Text.Json.Serialization;
-
 namespace Meleh.Domain.Entities
 {
     public class Building
@@ -10,7 +8,6 @@ namespace Meleh.Domain.Entities
         public decimal Price { get; set; }
         public string? Image { get; set; }
         public int CategoryId { get; set; }
-        [JsonIgnore]
         public Category? Category { get; set; }
     }
 }
